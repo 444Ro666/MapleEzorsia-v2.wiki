@@ -26,7 +26,7 @@ This guide assumes you followed the server setup guide for your respective v83 s
     - if you would rather do the edit yourself for verification purposes you can get the original release version from [here](https://forum.ragezone.com/threads/localhost-workshop.1202021/) you will also need the to use the hex editor from cosmic files [here](https://drive.google.com/drive/folders/1hgnb92MGL6xqEp9szEMBh0K9pSJcJ6IT) and make the following edits [shown here](https://www.mediafire.com/view/2jdmfszadkzpn49/2023-09-12-100911_1295x227_scrot.png/file#)
     - mirror for clean, unedited 4g client in case it ever becomes unavailable: [clean client mirror](https://www.mediafire.com/file/5v235m2dfwnqso2/GMSv83_4GB.rar/file)
 - a modified UI.wz file for the resolution you plan to play the game on and replace the existing UI.wz(remember to rename it as ui.wz exactly afterwards):
-  - [1280x720](https://www.mediafire.com/file/ut4pdn2czesxuca/1280UI.wz/file)
+  - [1280x720](https://www.mediafire.com/file/ut4pdn2czesxuca/1280UI.wz/file) (recommended)
   - [1366x768](https://www.mediafire.com/file/hnhzc4mopnhqh0m/1366UI.wz/file)
   - [1600x900](https://www.mediafire.com/file/di4vdatv3jr7d3h/1600UI.wz/file)
   - [1920x1080](https://www.mediafire.com/file/noxd1aekj1eolg0/1920UI.wz/file)

@@ -42,15 +42,15 @@ This guide assumes you followed the server setup guide for your respective v83 s
 ### End User Safety
 This guide also aims to provide the safest possible setup for the end user so i think we should talk about this now. 
 
-virustotal analysis for hendi's 4g v83 client: https://www.virustotal.com/gui/file/1198fa57ca5a7c489bae43ec13c69681d9cabe0f96762f3dc0357facf2e7d4df
+virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](https://www.virustotal.com/gui/file/1198fa57ca5a7c489bae43ec13c69681d9cabe0f96762f3dc0357facf2e7d4df)
 - as you can see 25/71 (more than a third) of AVs detect it, but they are mostly generic/trojan detections which can trigger from modification of binaries as well as lack of official signing (this is still less than the detection ratio of commonly distributed v83 localhosts which range around 40-50/71 detection ratio)
 - hendi has also been very transparent in their release, including releasing the source of the tool used to remove old school themida as well as instructions and methods on how to do so as seen from the initial ragezone release
 - Therefore, i would say it is most likely safe however, i cannot guarantee the safety of cracked software, so it may be smart to consider virtualizating it
 	- There are various OS-level virtualization solutions (or even system level virtualization solutions) you can employ. one such solution is sandboxie https://sandboxie-plus.com/ (i won't name which one i use for personal security reasons but the client setup works like a charm within virtualization)
 
 ### Server related things that might help you
-- when trying to set up MySQL Workbench to attach to the database server make sure to enter the parameters like this (assuming you are using cosmic) https://www.mediafire.com/view/iagchkgjqqvnaoe/connectguideUntitled.png/file (i got stuck on this part, so i recorded it and it might help others)
-- if you are using docker like i am, this guide might also help you as it helped me (contains commands you need): https://dingyunxing.github.io/tutorial/2021/10/07/mysql-docker/
+- when trying to set up MySQL Workbench to attach to the database server make sure to enter the [parameters like this](https://www.mediafire.com/view/iagchkgjqqvnaoe/connectguideUntitled.png/file) (assuming you are using cosmic)  (i got stuck on this part, so i recorded it and it might help others)
+- if you are using docker like i am, [this guide](https://dingyunxing.github.io/tutorial/2021/10/07/mysql-docker/) might also help you as it helped me (contains commands you need) 
 
 
 

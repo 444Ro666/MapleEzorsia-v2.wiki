@@ -59,21 +59,20 @@ virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](htt
 The following advice about how to use the tools and edit the client is just from what i've learned over the one month that i have joined the scene and have started working with the client. I have a bit of programming experience but had no experience with C++ prior, nor had any experience with asm or reverse engineering. There may very well be better ways to do things and even my own process is in a constant state of change. This is so far, just what i've managed to scrape together, been taught here and there when folks were feeling generous, and what i've found at the time of writing to have successfully worked. I hope it helps, but always be ready to learn more!
 
 ### What you need to further develop the client patch
-- To compile the dll yourself, you need visual studio 2019 https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=3333&passive=false
-- you need the source code of the ezorsia v2 dll found at: https://github.com/444Ro666/MapleEzorsia-v2
+- To compile the dll yourself, you need [visual studio 2019 ](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=3333&passive=false)
+- you need the [source code of the ezorsia v2 dll](https://github.com/444Ro666/MapleEzorsia-v2)
 - you need memory dumps of the client to find addresses in and to inspect the client's mechanisms of operation:
-    - angel's v83 IDB release: https://forum.ragezone.com/threads/v83-idb-client-edit-dump.1193418/
-    - angel's v95 IDB release: https://discord.com/channels/350831332609359875/1051899319491506298/1125628734347690065
-      - if it becomes unavailable you'll have to do your own v95 IDB using original v95 leak from: https://forum.ragezone.com/threads/getting-packet-structures-and-opcodes-with-ida-after-gms-new-update.872876/ or    https://discord.com/channels/350831332609359875/939516633096015932/1147747196951859261
-- IDA 7.0 to view the dumped memory: https://rutracker.org/forum/viewtopic.php?t=5459068 (you dont need whole thing, just the version specific to your os. can also get 7.7 in useful links in maple development discord but newer versions of IDA may not be able to read older IDB files)
+    - angel's [v83 IDB release](https://forum.ragezone.com/threads/v83-idb-client-edit-dump.1193418/)
+    - angel's [v95 IDB release](https://discord.com/channels/350831332609359875/1051899319491506298/1125628734347690065)
+      - if it becomes unavailable you'll have to do your own v95 IDB using [original v95 leak](https://forum.ragezone.com/threads/getting-packet-structures-and-opcodes-with-ida-after-gms-new-update.872876/)  or    [original v95 leak](https://discord.com/channels/350831332609359875/939516633096015932/1147747196951859261)
+- IDA 7.0 to view the dumped memory: [cracked IDA 7.0](https://rutracker.org/forum/viewtopic.php?t=5459068) (you dont need whole thing, just the version specific to your os. can also get 7.7 in useful links in maple development discord but newer versions of IDA may not be able to read older IDB files)
     - note: i cannot guarantee the safety of cracked software, so it may be smart to consider virtualizating it
         - There are various OS-level virtualization solutions (or even system level virtualization solutions) you can employ. one such solution is sandboxie https://sandboxie-plus.com/ (i won't name which one i use for personal security reasons but the IDA works like a charm within virtualization)
-- A debugger to view the memory of an actively running client during testing, to see for example, if your codecaves are going to the places they should be going: https://github.com/x64dbg/x64dbg/releases (use x32dbg version)
+- A debugger to view the memory of an actively running client during testing, to see for example, if your codecaves are going to the places they should be going: [x32dbg](https://github.com/x64dbg/x64dbg/releases) (use x32dbg version)
 - data conversion tools online you should bookmark:
-	- dec/hex converter(i use this to verify hex values): https://www.mathsisfun.com/binary-decimal-hexadecimal-converter.html
-   	- x86 assembler/disassembler(i use this to convert groups of hexes in memory dump to accurate asm instructions; commented asm instructions from the dump aren't always appropriate to be copied directly to C++ inline):
-https://defuse.ca/online-x86-assembler.htm#disassembly
-	- IEEE 754 floating point converter (i use this to convert 64 bit values for things like damage cap): https://baseconvert.com/ieee-754-floating-point
+	- [dec/hex converter](https://www.mathsisfun.com/binary-decimal-hexadecimal-converter.html)(i use this to verify hex values)
+   	- [x86 assembler/disassembler](https://defuse.ca/online-x86-assembler.htm#disassembly)(i use this to convert groups of hexes in memory dump to accurate asm instructions; commented asm instructions from the dump aren't always appropriate to be copied directly to C++ inline)
+	- [IEEE 754 floating point converter](https://baseconvert.com/ieee-754-floating-point)(i use this to convert 64 bit values for things like damage cap)
 - you may need other tools along the way but this is the basics of what you will need
 
 ### How to further develop the client patch (the process)
@@ -106,7 +105,7 @@ https://defuse.ca/online-x86-assembler.htm#disassembly
  		- if it is crashing, try to do it gradually, for example, by copying the original instructions in the code cave completely, without any edits, and getting that to work. then making modifications and trying to get those to work
    - you could also use function replacement to use the client's own functions in your own way, or to modify how the original function works if you don't need to make edits in the middle of a function; but i don't have much experience making this working in practice (see notes in source)
 - 4. compile the dll, replace old one, run the game, and test the changes; if the changes are correct, migrate the information from the line(s) used for testing into their own uniquely named lines of codes
-     - remember to use these build settings for ezorsia v2 when compiling https://www.mediafire.com/view/6xk7b9bf8qv3gda/buildsettingsEzorsia.png/file
+     - remember to use [these build settings](https://www.mediafire.com/view/6xk7b9bf8qv3gda/buildsettingsEzorsia.png/file) for ezorsia v2 when compiling 
 - note: these instructions may not be easily understood at first, and that's normal. you need a degree of understanding of what is going on before you can do it. so here are some tutorials that helped me along the way:
 
 ### Tutorials for developing the client patch

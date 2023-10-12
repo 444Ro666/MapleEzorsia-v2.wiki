@@ -1,0 +1,1 @@
+2023/10/11 - fixed cashshop UI requiring too much clicking to work on some elements

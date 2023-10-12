@@ -22,9 +22,9 @@ This setup guide is for an open source v83 client patch designed to work with th
 This guide assumes you followed the server setup guide for your respective v83 server source up until the point you need the localhost/client. Instead of using the provided localhost, download the following:  
 
 - compiled ezorsia v2 DLL and `config.ini` from [releases](https://github.com/444Ro666/MapleEzorsia-v2/releases); follow the [instructions in the readme](https://github.com/444Ro666/MapleEzorsia-v2#default-configini) to install it (source is also released for transparency and development)
-- [hendi's v83 4g client with admin elevation request removed](https://www.mediafire.com/file/by9x35uwd5pv0ol/GMSv83_4GB%2528no_admin_req%2529.rar/file) this is the only edit that was made to the binary directly because i could not get it to work from the dll
+- [hendi's v83 4g client with admin elevation request removed](https://mega.nz/file/x2V1QBqD#aO2F3YzA0U5A7ebTVz8nNZxD4GfzPcb-uuHnIA8A9qk) this is the only edit that was made to the binary directly because i could not get it to work from the dll
     - if you would rather do the edit yourself for verification purposes you can get the original release version from [here](https://forum.ragezone.com/threads/localhost-workshop.1202021/) you will also need the to use the hex editor from cosmic files [here](https://drive.google.com/drive/folders/1hgnb92MGL6xqEp9szEMBh0K9pSJcJ6IT) and make the following edits [shown here](https://www.mediafire.com/view/2jdmfszadkzpn49/2023-09-12-100911_1295x227_scrot.png/file#)
-    - mirror for clean, unedited 4g client in case it ever becomes unavailable: [clean client mirror](https://www.mediafire.com/file/5v235m2dfwnqso2/GMSv83_4GB.rar/file)
+    - mirror for clean, unedited 4g client in case it ever becomes unavailable: [clean client mirror](https://mega.nz/file/grdRnR5I#tU624QukdO0mrc4m-7Exp1i1_3oeyB8HpowrRFl9-q8)
 - a modified UI.wz file for the resolution you plan to play the game on and replace the existing UI.wz(remember to rename it as ui.wz exactly afterwards):
   - [1280x720](https://www.mediafire.com/file/ut4pdn2czesxuca/1280UI.wz/file) (recommended)
   - [1366x768](https://www.mediafire.com/file/hnhzc4mopnhqh0m/1366UI.wz/file)

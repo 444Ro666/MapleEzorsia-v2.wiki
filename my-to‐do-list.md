@@ -41,8 +41,7 @@ __thiscall CInputSystem::SetCursorPos(CInputSystem *this, int x, int y)
 - any way to make the background of maps scale better to resolution without editting it on a map per map basis (hard, not likely because map background is highly variable in how the elements are arranged)  
   
 - remove limit of 15 letters when displaying gaining items with long names (considering not because 1280x720 already has display length issues with longer names)  
-  
-- memcpy for function (honestly probly wont be using that function again to update it, but it's on the list for code improvement)  
+   
   
 other potential vanilla bug fixes:   
 -  patch character alliance info? is alliance info in character view broken?  

@@ -51,6 +51,8 @@ virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](htt
   - this can be caused by having incorrect values in config.ini such as EzorsiaV2WzIncluded=true when your UI.wz doesn't actually contain MapleEzorsiaV2wzfiles.img (the wz modification that came with the patch). since i haven't re-written enough checking functions to make a working try-catch block and are relying on human intelligence to put in the right values. other invalid values there can also possibly cause it if the value is too big for the game to take
 - Help! my settings in config.ini aren't working!
   - this can be caused if you interferre with the comments in the config.ini, like making them too long. at some point the program will automatically read it as a new line with the new line not commented which will cause a parse error and the ini to be unreadable. don't mess with comments there
+- Help! the Ezorsia V2 wz edits are conflicting with my own wz edits!
+  - if you want the rest of the Ezorsia V2 edits but want to use your own login frame do ownLoginFrame=true; for cash shop frames do ownCashShopFrame=true
 
 ### Server related things that might help you
 - when trying to set up MySQL Workbench to attach to the database server make sure to enter the [parameters like this](https://www.mediafire.com/view/iagchkgjqqvnaoe/connectguideUntitled.png/file) (assuming you are using cosmic)  (i got stuck on this part, so i recorded it and it might help others)

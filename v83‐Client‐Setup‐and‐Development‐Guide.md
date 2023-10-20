@@ -53,7 +53,7 @@ virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](htt
 ### Troubleshooting
 - Help! my client won't run. instead i get a [blank window like here!](https://forum.ragezone.com/attachments/%E6%9C%AA%E5%91%BD%E5%90%8D11-jpg.243190/)
   - this is caused by missing dependencies, download and install x86 and x64 versions of [the vcredist files here](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022). if it still doesn't work use [this DLL dependency debugging tool](https://github.com/adamrehn/dll-diagnostics) to find out what else is missing and apply the respective fix. if you cannot make sense of the data you can send it to me on discord
-- Help! My client crashes to desktop help!
+- Help! My client [crashes to desktop](https://www.mediafire.com/view/69ggc0f4v4nivdg/errorcrash.png/file#) help!
   - this can be caused by having incorrect values in config.ini such as EzorsiaV2WzIncluded=true when your UI.wz doesn't actually contain MapleEzorsiaV2wzfiles.img (the wz modification that came with the patch). since i haven't re-written enough checking functions to make a working try-catch block and are relying on human intelligence to put in the right values. other invalid values there can also possibly cause it if the value is too big for the game to take
 - Help! my settings in config.ini aren't working!
   - this can be caused if you interferre with the comments in the config.ini, like making them too long. at some point the program will automatically read it as a new line with the new line not commented which will cause a parse error and the ini to be unreadable. don't mess with comments there

@@ -118,7 +118,7 @@ The following advice about how to use the tools and edit the client is just from
  		- if it is crashing, try to do it gradually, for example, by copying the original instructions in the code cave completely, without any edits, and getting that to work. then making modifications and trying to get those to work
    - you could also use function replacement to use the client's own functions in your own way, or to modify how the original function works if you don't need to make edits in the middle of a function; but i don't have much experience making this working in practice (see notes in source)
 - 4. compile the dll, replace old one, run the game, and test the changes; if the changes are correct, migrate the information from the line(s) used for testing into their own uniquely named lines of codes
-     - remember to use [these build settings](https://www.mediafire.com/view/6xk7b9bf8qv3gda/buildsettingsEzorsia.png/file) for ezorsia v2 when compiling 
+     - remember to use [these build settings](https://www.mediafire.com/view/9ssrqg8eiwbh0k1/buildsettings2.png/file) for ezorsia v2 when compiling (if DLL from generated doesn't work [try this setting](https://www.mediafire.com/view/6xk7b9bf8qv3gda/buildsettingsEzorsia.png/file)) 
 - note: these instructions may not be easily understood at first, and that's normal. you need a degree of understanding of what is going on before you can do it. so here are some tutorials that helped me along the way:
 
 ### Tutorials for developing the client patch

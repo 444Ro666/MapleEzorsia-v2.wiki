@@ -44,6 +44,23 @@ This guide assumes you followed the server setup guide for your respective v83 s
 ### End User Safety
 This guide also aims to provide the safest possible setup for the end user so i think we should talk about this now. 
 
+- use of a older released executable application localhost:
+  - i recommend just using the client that comes with the default game installation with this dll, but if you really want to use a older released executable application localhost please see the `End User Safety (outdated)` section below
+    - i would not recommend using any other executable application localhost than hendi's if you must use one
+
+- very risky use cases: loading themida'd/vmprotected DLLs ripped from other servers:
+  - Ezorsia v2 has the potential to force other "private" dlls to work for any server or player because my non-Windows API hooks/edits are applied after the additional dlls specified by the end-user are loaded, and my release overwrites a lot(maybe all but idk) of the initialization protections put in by NXXXON, so if the "private" dlls repurposed those same protections then those protections will be overwritten.
+    - however, other non-protection related useful stuff may also be overwritten so for specific use cases i recommend you adjust the function loading orders yourself to ensure maximum compatibility and recompile from my source
+  - however, i recommend caution when using my release to load sourceless dlls, it's easy to hide bitcoin miners in themida'd/vmprotected dlls so you could be infecting yourself(or your entire community(and you will be responsible in this case) if running a server) by doing it and re-distributing sourceless, packed, potentially malicious content)
+    - virtualization solutions may protect your system from permanent damage but it won't stop things like bitcoin miners from still using your CPU to mine coin because unfortunately you have to allow internet access for the program in order for it to work (if you aren't playing singleplayer like me)
+      - even if you "test" the "sourceless, packed, potentially malicious content" you likely won't be able to ensure it's safe unless you're a real security expert (trust me, i've tried). Miners and other malware can often be designed to detect a debug environment or virtualized setting, which many in the private server community are likely skilled enough to implement because verification and anti-cheat measures also do this kind of thing. Miners and other malware can also just long sleep, sometimes randomly, and don't deliver the payload until after a set amount of time, so a brief debug session or execution in a virtualized environment won't find anything.
+      - all in all, don't take the risk, don't use "sourceless, packed, potentially malicious content", this release is here for you so you don't have to take that risk
+
+
+
+### End User Safety (outdated)
+This guide also aims to provide the safest possible setup for the end user so i think we should talk about this now. 
+
 virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](https://www.virustotal.com/gui/file/1198fa57ca5a7c489bae43ec13c69681d9cabe0f96762f3dc0357facf2e7d4df)
 - as you can see 25/71 (more than a third) of AVs detect it, but they are mostly generic/trojan detections which can trigger from modification of binaries as well as lack of official signing (this is still less than the detection ratio of commonly distributed v83 localhosts which range around 40-50/71 detection ratio)
 - hendi has also been very transparent in their release, including releasing the source of the tool used to remove old school themida as well as instructions and methods on how to do so as seen from the initial ragezone release

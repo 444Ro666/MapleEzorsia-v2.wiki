@@ -1,5 +1,45 @@
 my temporary to-do list
 
+-rewrite other themida packed portions
+
+-fix x1024, x1366, and x1600? idk about other ppl but it's crash for me for some reason
+
+-hw breakpoints for dr-check check, trydoattack calling GetThreadContext?
+
+-smega and other pop-up boxes displaying outside of window or downwards
+
+-custom hwid https://discord.com/channels/350831332609359875/421678843493875713/616665934102396928
+-tubi hook https://discord.com/channels/350831332609359875/1051899319491506298/1135203042346680371
+
+-quickbar shrink
+
+-internal windows like equips and items, not saving outside of default 800x600 area when placed there
+
+-change channel pop-up centered
+
+-finish digesting dummps of diffs from "public resources"
+
+-analyze and test more resolution addresses (commented in client.cpp) from popcorn's relead diff of a hd client
+
+-run img working
+
+gfx fix-info-heap fragmentation -cache clear	-change gfx function fix temporary in game as it resets some cache states	-pre-allocate and call pre-allocated portion at fail 	-boss fight script create and destroy mob-allocation size	-loading directly from .img helps (likely to circumvent Harepacker faults)	-caused by heap memory fragmentation	-from boss fights or anything that relies heavily on gfx use  -custom wz files compressed by harepacker contribute to the issue because it uses more heap memory, this is because harepacker does not (re?de)compress png files back into wz files properly	-只记得有个人说是游戏里缺一个resman.dll里的函数调用。	-我尝试过hook rtlallocate.但那太乱了，毕竟所有的资源都从那里过	-if you want to straight up hex edit to fix it, you need to apply 2 patches in resman.dll and 2 patches in maplestory.exe
+actually 9 patches in MapleStory.exe because prebb client	-lazyloading to save memory	-https://forum.ragezone.com/threads/client-unresponsive.1146934/
+
+-define all magic numbers in comments
+
+-call cashshop restore focus properly with function replacement
+
+-backgrounds for stat window
+-	how is backgrnd loaded by main stat window
+212/218 //offsets
+
+-vr changes for maps (address noted in client.cpp (new one)) test
+
+-(attempted)get diaphora/bindiff/sigmaker working in ida 7(help me)
+
+-search get_screen_height in 95 (look at vr section for example)
+
 - check find these functions in v83 if they haven't already been touched; these use get_screen_height in 95, which means they are related to resolution  
 ```C
 __thiscall CWndMan::ResetOrgWindow(CWndMan *this)  

@@ -54,7 +54,7 @@ This guide also aims to provide the safest possible setup for the end user so i 
   - however, i recommend caution when using my release to load sourceless dlls, it's easy to hide bitcoin miners in themida'd/vmprotected dlls so you could be infecting yourself(or your entire community(and you will be responsible in this case) if running a server) by doing it and re-distributing sourceless, packed, potentially malicious content)
     - virtualization solutions may protect your system from permanent damage but it won't stop things like bitcoin miners from still using your CPU to mine coin because unfortunately you have to allow internet access for the program in order for it to work (if you aren't playing singleplayer like me)
       - even if you "test" the "sourceless, packed, potentially malicious content" you likely won't be able to ensure it's safe unless you're a real security expert (trust me, i've tried). Miners and other malware can often be designed to detect a debug environment or virtualized setting, which many in the private server community are likely skilled enough to implement because verification and anti-cheat measures also do this kind of thing. Miners and other malware can also just long sleep, sometimes randomly, and don't deliver the payload until after a set amount of time, so a brief debug session or execution in a virtualized environment won't find anything.
-        - all in all, don't take the risk, don't use "sourceless, packed, potentially malicious content", this release is here for you so you don't have to take that risk
+  - all in all, don't take the risk, don't use "sourceless, packed, potentially malicious content", this release is here for you so you don't have to bend over and take that risk
 
 
 

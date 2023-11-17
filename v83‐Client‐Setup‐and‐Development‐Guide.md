@@ -13,7 +13,6 @@
 - [How to further develop the client patch](#How-to-further-develop-the-client-patch)
 - [Tutorials for developing the client patch](#Tutorials-for-developing-the-client-patch)
 - [Useful Resources](#Useful-Resources)
-- [License](#license)
 
 <!-- markdown-toc end -->
 

@@ -20,12 +20,14 @@
 ### Core Setup
 This setup guide is for an open source v83 client patch designed to work with the most developed open source v83 server (currently cosmic)  
 
-This guide assumes you followed the server setup guide for your respective v83 server source up until the point you need the localhost/client. Instead of using the provided localhost, download the following:  
+This guide assumes you followed the server setup guide for your respective v83 server source up until the point you install the game. Instead of using the provided localhost nor deleting anything from the default installation, download the following:  
 
 - compiled ezorsia v2 DLL and `config.ini` from [releases](https://github.com/444Ro666/MapleEzorsia-v2/releases); follow the [instructions in the readme](https://github.com/444Ro666/MapleEzorsia-v2#default-configini) to install it (source is also released for transparency and development)
-- [hendi's v83 4g client with admin elevation request removed](https://mega.nz/file/x2V1QBqD#aO2F3YzA0U5A7ebTVz8nNZxD4GfzPcb-uuHnIA8A9qk) this is the only edit that was made to the binary directly because i could not get it to work from the dll
-    - if you would rather do the edit yourself for verification purposes you can get the original release version from [here](https://forum.ragezone.com/threads/localhost-workshop.1202021/) you will also need the to use the hex editor from cosmic files [here](https://drive.google.com/drive/folders/1hgnb92MGL6xqEp9szEMBh0K9pSJcJ6IT) and make the following edits [shown here](https://www.mediafire.com/view/2jdmfszadkzpn49/2023-09-12-100911_1295x227_scrot.png/file#)
-    - mirror for clean, unedited 4g client in case it ever becomes unavailable: [clean client mirror](https://mega.nz/file/grdRnR5I#tU624QukdO0mrc4m-7Exp1i1_3oeyB8HpowrRFl9-q8)
+- [default v83 client with admin elevation request removed, and 4G flag enabled](https://mega.nz/file/9uNmHIAZ#zzE7t7T6wQyDbJrHJxgw-AOlmzzwCpLrOKmoUlec_5E) this is the only 2 edits that was made to the binary directly because i could not get it to work from the dll
+  - The 4g flag activates the "large address space aware" (LAA) flag in the PE header. This will allow the client to use up to 4 GB of memory instead of only 2.
+    - if you would rather do the edit yourself for verification purposes will need the client that came with the installation (reinstall if you deleted or just use the provided one here) you will also need the to use the hex editor from cosmic files [here](https://drive.google.com/drive/folders/1hgnb92MGL6xqEp9szEMBh0K9pSJcJ6IT) and make the following edits:
+      - [shown here](https://www.mediafire.com/view/2jdmfszadkzpn49/2023-09-12-100911_1295x227_scrot.png/file#)(only do the first "asInvoker" part, my dll will handle the rest because you can't edit those actual offsets in a packed client).
+      - and [shown here](https://mega.nz/file/5jdjiTTJ#0WA-FczBGEGyrnVWET49Rh6IvDM4DWuIcyGdl7HkQ2g) Note that for the 4g flag in header the default is "0f", you need to change it to "2f". the address is 0000013E if for some reason you cannot load the instructions
 - a [modified UI.wz file containing MapleEzorsiaV2 data](https://www.mediafire.com/file/6bimll8wtpbclmx/EzorsiaV2_UI.wz/file) to replace the existing UI.wz(remember to rename it as ui.wz exactly afterwards) 
   - Ezorsia V2 will automatically load the appropriate login frame based on your chosen resolution as well as other Ezorsia V2 wz edits to the appropriate location, no need for complicated wz edits!
   - for the best experience i recommend 1280x720 along with using the borderless fullscreener provided later. This is the resolution i played and developed it on
@@ -177,7 +179,8 @@ Below are links to other useful tools, resources, and guides i've collected from
 
 - map editor: https://www.mediafire.com/file/ez85hdtpvy601ym/MapEditor.rar/file (seems to be old, couldn't find original link so i re-uploaded it; have not used personally) 
 - client string extractor (mostly unneeded if IDB already has defined enums): https://github.com/diamondo25/STREDIT
-- hendi's themida unpacker: https://github.com/Hendi48/Magicmida	(have not used nor inspected)
+- hendi's themida unpacker: https://github.com/Hendi48/Magicmida	(seems to be okay but i couldnt get it to work fully myself)
+- mirror for clean, unedited hendi 4g client in case it ever becomes unavailable: [clean client mirror](https://mega.nz/file/grdRnR5I#tU624QukdO0mrc4m-7Exp1i1_3oeyB8HpowrRFl9-q8)
 - launcher in C# that would probably hook earlier enough to allow modification of IP address and admin privilege request, but which itself needs admin privileges: https://github.com/MapleStory-Archive/MapleClientEditTemplate#when-does-hooking-and-memory-editing-happen (looked through code but have not used)
 - another launcher in C by shavit: https://github.com/necronomicon/mushroom_redirector (have not used nor inspected)
 - ragezone resolution address release (i already picked through it and commented out problematic edits, and removed redundant ones though): https://forum.ragezone.com/threads/all-addresses-for-v83-resolution-change.1161938/

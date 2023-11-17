@@ -1,4 +1,4 @@
-# v83 Client Setup and Patch Development Guide for modern HD monitors
+# v83 Client Setup and DLL client Development Guide for modern HD monitors
 
 <!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
 **Table of Contents**
@@ -9,15 +9,15 @@
 - [Troubleshooting](#Troubleshooting)
 - [Server related things that might help you](#Server-related-things-that-might-help-you)
 - [Disclosure before reading about the development process](#Disclosure-before-reading-about-the-development-process)
-- [What you need to further develop the client patch](#What-you-need-to-further-develop-the-client-patch)
-- [How to further develop the client patch](#How-to-further-develop-the-client-patch)
-- [Tutorials for developing the client patch](#Tutorials-for-developing-the-client-patch)
+- [What you need to further develop the DLL client](#What-you-need-to-further-develop-the-client-patch)
+- [How to further develop the DLL client](#How-to-further-develop-the-client-patch)
+- [Tutorials for developing the DLL client](#Tutorials-for-developing-the-client-patch)
 - [Useful Resources](#Useful-Resources)
 
 <!-- markdown-toc end -->
 
 ### Core Setup
-This setup guide is for an open source v83 client patch designed to work with the most developed open source v83 server (currently cosmic)  
+This setup guide is for an open source v83 DLL client designed to work with the most developed open source v83 server (currently cosmic)  
 
 This guide assumes you followed the server setup guide for your respective v83 server source up until the point you install the game. Instead of using the provided localhost nor deleting anything from the default installation, download the following:  
 
@@ -35,7 +35,7 @@ This guide assumes you followed the server setup guide for your respective v83 s
         - if you are loading from img files and not wz files. export MapleEzorsiaV2wzfiles.img as IMG file and place it with the other IMG files from UI.wz in the respective folder
         - concerned about Ezorsia V2 wz edits conflicting with your own? [see Troubleshooting Section](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide#troubleshooting) for solution
       - wz editor can be found in the [Useful Resources](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide/#Useful-Resources) section
-  - Note: the game is playable using just the patch, but you would have to toggle the setting in config.ini to EzorsiaV2WzIncluded=false
+  - Note: the game is playable using just the DLL client, but you would have to toggle the setting in config.ini to EzorsiaV2WzIncluded=false
     - in this case if the login frame in UI.wz is the original 800x600 login frame, also toggle CustomLoginFrame=false
     - it works without Ezorsia V2 wz assets but will just look slightly uglier on the login screen (and medal will clip through the cash shop preview window)
       - for compatibility with your own wz edits see the [troubleshooting section](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide#troubleshooting)
@@ -73,7 +73,7 @@ virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](htt
   - this is caused by missing dependencies, download and install x86 and x64 versions of [the vcredist files here](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022). if it still doesn't work use [this DLL dependency debugging tool](https://github.com/adamrehn/dll-diagnostics) or [this DLL dependency debugging tool that has GUI](https://github.com/lucasg/Dependencies) to find out what else is missing and apply the respective fix
   - beware, sometimes just installing vcredist won't actually put the files in the right folders where they should be, in this case you should find where vcredist installed the files to and manually move them to the right place in your systems folder. You could also search the web for the respective dependencies files, but that is not recommended because stray files from the web may contain viruses.
 - Help! My client [crashes to desktop](https://www.mediafire.com/view/69ggc0f4v4nivdg/errorcrash.png/file#) help!
-  - this can be caused by having incorrect values in config.ini such as EzorsiaV2WzIncluded=true when your UI.wz doesn't actually contain MapleEzorsiaV2wzfiles.img (the wz modification that came with the patch). since i haven't re-written enough checking functions to make a working try-catch block and are relying on human intelligence to put in the right values. other invalid values there can also possibly cause it if the value is too big for the game to take
+  - this can be caused by having incorrect values in config.ini such as EzorsiaV2WzIncluded=true when your UI.wz doesn't actually contain MapleEzorsiaV2wzfiles.img (the wz modification that came with the DLL client). since i haven't re-written enough checking functions to make a working try-catch block and are relying on human intelligence to put in the right values. other invalid values there can also possibly cause it if the value is too big for the game to take
 - Help! my settings in config.ini aren't working! / i get `config.ini` error
   - this can be caused if you interferre with the comments in the config.ini, like making them too long. at some point the program will automatically read it as a new line with the new line not commented which will cause a parse error and the ini to be unreadable. don't mess with comments there
 - Help! the Ezorsia V2 wz edits are conflicting with my own wz edits!
@@ -94,7 +94,7 @@ virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](htt
 #### Disclosure before reading about the development process
 The following advice about how to use the tools and edit the client is just from what i've learned over the one month that i have joined the scene and have started working with the client. I have a bit of programming experience but had no experience with C++ prior, nor had any experience with asm or reverse engineering. There may very well be better ways to do things and even my own process is in a constant state of change. This is so far, just what i've managed to scrape together, been taught here and there when folks were feeling generous, and what i've found at the time of writing to have successfully worked. I hope it helps, but always be ready to learn more!
 
-### What you need to further develop the client patch
+### What you need to further develop the DLL client
 - To compile the dll yourself, you need [visual studio 2019 ](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&channel=Release&version=VS2022&source=VSLandingPage&cid=3333&passive=false)
 - you need the [source code of the ezorsia v2 dll](https://github.com/444Ro666/MapleEzorsia-v2)
 - you need memory dumps of the client to find addresses in and to inspect the client's mechanisms of operation:
@@ -111,7 +111,7 @@ The following advice about how to use the tools and edit the client is just from
 	- [IEEE 754 floating point converter](https://baseconvert.com/ieee-754-floating-point)(i use this to convert 64 bit values for things like damage cap)
 - you may need other tools along the way but this is the basics of what you will need
 
-### How to further develop the client patch (the process)
+### How to further develop the DLL client (the process)
 - 1. find a lead to the area of the binary's memory you need to work with to affect the change. To do this you can:
 	- find relevant functions using functions area in the fully named v95 IDB
          - you'll need to look for a area with similar functionality in v83 dump later if taking this approach but it can help verify a lot of things and the pseudocode generated in the leaked IDB is often easier to read
@@ -144,7 +144,7 @@ The following advice about how to use the tools and edit the client is just from
      - remember to use [these build settings](https://www.mediafire.com/view/9ssrqg8eiwbh0k1/buildsettings2.png/file) for ezorsia v2 when compiling (if DLL from generated doesn't work [try this setting](https://www.mediafire.com/view/6xk7b9bf8qv3gda/buildsettingsEzorsia.png/file)) 
 - note: these instructions may not be easily understood at first, and that's normal. you need a degree of understanding of what is going on before you can do it. so here are some tutorials that helped me along the way:
 
-### Tutorials for developing the client patch
+### Tutorials for developing the DLL client
 These are not in any particular order, though i've tried to put the more advanced ones on the bottom. You will likely have to jump back and forth between tutorials and occasionally restudy them to get a handle of what is happening.
 
 - IDA/IDB work and general guides:

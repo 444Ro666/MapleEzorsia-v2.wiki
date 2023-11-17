@@ -9,9 +9,9 @@
 - [Troubleshooting](#Troubleshooting)
 - [Server related things that might help you](#Server-related-things-that-might-help-you)
 - [Disclosure before reading about the development process](#Disclosure-before-reading-about-the-development-process)
-- [What you need to further develop the DLL client](#What-you-need-to-further-develop-the-client-patch)
-- [How to further develop the DLL client](#How-to-further-develop-the-client-patch)
-- [Tutorials for developing the DLL client](#Tutorials-for-developing-the-client-patch)
+- [What you need to further develop the DLL client](#What-you-need-to-further-develop-the-DLL-client)
+- [How to further develop the DLL client](#How-to-further-develop-the-DLL-client)
+- [Tutorials for developing the DLL client](#Tutorials-for-developing-the-DLL-client)
 - [Useful Resources](#Useful-Resources)
 
 <!-- markdown-toc end -->
@@ -79,7 +79,7 @@ virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](htt
 - Help! the Ezorsia V2 wz edits are conflicting with my own wz edits!
   - if you want the rest of the Ezorsia V2 edits but want to use your own login frame do ownLoginFrame=true; for using your own cash shop frames do ownCashShopFrame=true; both in optional section of config.ini
 - Help! the Ezorsia V2 dll edits are conflicting with edits from my own dll!
-  - if you want the rest of the Ezorsia V2 dll edits but want to use your own dll by loading it with Ezorsia v2 you need to check for address and function hook conflicts in the Ezorsia v2 source if you aren't already using it as a base. Please refer [to how to do that here](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide#how-to-further-develop-the-client-patch-the-process)(search conflicts).
+  - if you want the rest of the Ezorsia V2 dll edits but want to use your own dll by loading it with Ezorsia v2 you need to check for address and function hook conflicts in the Ezorsia v2 source if you aren't already using it as a base. Please refer [to how to do that here](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide#how-to-further-develop-the-DLL-client-the-process)(search conflicts).
 - Help! i get hackshield error/operation completely successfully/other startup error (when using default installation client with the dll)
   - this is because the packed client needs time for themida to unpack itself so the dll edits are applied after a very slight delay. sometimes the timing will be off and the game won't be able to open, if this happens simply try to launch the game again
     - if the issue persists or happens often you will need to change sleepTime option # in `config.ini` because loading is time-sensitive and ppl may load the game at different rates. this number determines how long Ezorsia v2 waits before attempting to apply non-Windows API hooks/edits; it is necessary in the default packed client because interferring with the main thread there may result in themida killing the process, this option allows the user to wait until themida fully unpacks, but before the game actually runs, and then patch at the right time

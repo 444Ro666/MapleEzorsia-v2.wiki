@@ -14,4 +14,4 @@
   - optional: added ability to load 3 custom dlls that you can specify, these must be in the game folder; Ezorsia v2's edits will take precedence over conflicting edits
   - added debug section: added initialization sleepTime option because loading is time-sensitive and ppl may load the game at different rates. this number determines how long Ezorsia v2 waits before attempting to apply non-Windows API hooks/edits; it is necessary in the default packed client because interferring with the main thread there may result in themida killing the process, this option allows the user to wait until themida fully unpacks, but before the game actually runs, and then patch at the right time
 
-2023/11/18 - Hot fixed themida related failures to launch, sleepTime option may still be needed for loading custom dlls but should otherwise be kept at 0
+2023/11/18 - Hot fixed themida related failures to launch AND error 0 failures to launch; sleepTime option may still be needed for loading custom dlls but should otherwise be kept at 0

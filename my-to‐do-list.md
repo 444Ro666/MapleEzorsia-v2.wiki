@@ -1,5 +1,8 @@
 my temporary to-do list
 
+-working exception handling for rewrites (hooked throw error seems to do nothing currently) (!!!what luck, i was recommended stackwalker for exactly this)
+    -bonus: look for exception handler template without "code of conduct"
+
 -rewrite other themida packed portions
 
 -fix x1024, x1366, and x1600? idk about other ppl but it's crash for me for some reason

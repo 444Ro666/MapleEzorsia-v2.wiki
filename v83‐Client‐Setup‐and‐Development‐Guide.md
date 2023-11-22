@@ -36,7 +36,7 @@ This guide assumes you followed the server setup guide for your respective v83 s
 (end of core setup)  
 (end of core setup)  
   
-(as of  2023/11/21 you no longer need this, but i'm keeping it around for reference) a [modified UI.wz file containing MapleEzorsiaV2 data](https://www.mediafire.com/file/6bimll8wtpbclmx/EzorsiaV2_UI.wz/file) to replace the existing UI.wz(remember to rename it as ui.wz exactly afterwards) 
+(as of  2023/11/21 you no longer need this, but i'm keeping it around for reference. Ezorsia V2 now uses its own custom WZ/IMG that won't conflict with any server's files) a [modified UI.wz file containing MapleEzorsiaV2 data](https://www.mediafire.com/file/6bimll8wtpbclmx/EzorsiaV2_UI.wz/file) to replace the existing UI.wz(remember to rename it as ui.wz exactly afterwards) 
   - Ezorsia V2 will automatically load the appropriate login frame based on your chosen resolution as well as other Ezorsia V2 wz edits to the appropriate location, no need for complicated wz edits!
   - for the best experience i recommend 1280x720 along with using the borderless fullscreener provided later. This is the resolution i played and developed it on
   - this UI.wz is a modified UI.wz from the cosmic release, and is up to date as of 2023/10/10. in the event that cosmic updates their UI.wz in release or if you are using a custom wz file, you will have to use a wz editor to update the UI.wz following these instructions:

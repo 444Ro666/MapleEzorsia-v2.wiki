@@ -44,10 +44,6 @@ This guide assumes you followed the server setup guide for your respective v83 s
         - if you are loading from img files and not wz files. export MapleEzorsiaV2wzfiles.img as IMG file and place it with the other IMG files from UI.wz in the respective folder
         - concerned about Ezorsia V2 wz edits conflicting with your own? [see Troubleshooting Section](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide#troubleshooting) for solution
       - wz editor can be found in the [Useful Resources](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide/#Useful-Resources) section
-  - Note: the game is playable using just the DLL client, but you would have to toggle the setting in config.ini to EzorsiaV2WzIncluded=false
-    - in this case if the login frame in UI.wz is the original 800x600 login frame, also toggle CustomLoginFrame=false
-    - it works without Ezorsia V2 wz assets but will just look slightly uglier on the login screen (and medal will clip through the cash shop preview window)
-      - for compatibility with your own wz edits see the [troubleshooting section](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide#troubleshooting)
 
 ### End User Safety
 This guide also aims to provide the safest possible setup for the end user so i think we should talk about this now. 
@@ -97,7 +93,7 @@ virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](htt
 - Help! my settings in config.ini aren't working! / i get `config.ini` error
   - this can be caused if you interferre with the comments in the config.ini, like making them too long. at some point the program will automatically read it as a new line with the new line not commented which will cause a parse error and the ini to be unreadable. don't mess with comments there
 - Help! the Ezorsia V2 wz edits are conflicting with my own wz edits!
-  - if you want the rest of the Ezorsia V2 edits but want to use your own login frame do ownLoginFrame=true; for using your own cash shop frames do ownCashShopFrame=true; both in optional section of config.ini
+  - if you want the rest of the Ezorsia V2 edits but want to use your own login frame do CustomLoginFrame=true; for using your own cash shop frames do ownCashShopFrame=true; both in optional section of config.ini
 - Help! the Ezorsia V2 dll edits are conflicting with edits from my own dll!
   - if you want the rest of the Ezorsia V2 dll edits but want to use your own dll by loading it with Ezorsia v2 you need to check for address and function hook conflicts in the Ezorsia v2 source if you aren't already using it as a base. Please refer [to how to do that here](https://github.com/444Ro666/MapleEzorsia-v2/wiki/v83%E2%80%90Client%E2%80%90Setup%E2%80%90and%E2%80%90Development%E2%80%90Guide#how-to-further-develop-the-DLL-client-the-process)(search conflicts).
 - Help! i get hackshield error/operation completely successfully/other startup error (when using default installation client with the dll)
